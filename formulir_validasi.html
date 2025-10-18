@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Validasi Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center h-screen bg-gray-100">
+
+    <div class="w-full max-w-sm p-6 bg-white rounded-xl shadow-2xl">
+        <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Formulir Pendaftaran</h2>
+
+        <form id="validationForm" onsubmit="return validasiForm()">
+            
+            <div class="mb-4">
+                <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama:</label>
+                <input type="text" id="nama" name="nama" 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email:</label>
+                <input type="email" id="email" name="email" 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                       required>
+            </div>
+
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password (Min. 8 Karakter):</label>
+                <input type="password" id="password" name="password" 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                       required>
+            </div>
+
+            <div id="pesanError" class="text-sm text-red-600 mb-4 font-semibold">
+                </div>
+
+            <button type="submit" 
+                    class="w-full px-4 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-150 ease-in-out">
+                Kirim
+            </button>
+
+        </form>
+    </div>
+
+    <script>
+        function validasiForm() {
+            // Ambil nilai input
+            const nama = document.getElementById('nama').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const pesanErrorDiv = document.getElementById('pesanError');
+            let errorMessages = [];
+
+            // 1. Validasi Kekosongan (meski sudah ada 'required', ini memastikan validasi JS berjalan)
+            if (nama === "" || email === "" || password === "") {
+                errorMessages.push("Semua kolom harus diisi.");
+            }
+
+            // 2. Validasi Format Email
+            // Regex standar untuk email: nama@domain.com
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email !== "" && !emailRegex.test(email)) {
+                errorMessages.push("Format email tidak valid.");
+            }
+
+            // 3. Validasi Panjang Password (minimal 8 karakter)
+            if (password !== "" && password.length < 8) {
+                errorMessages.push("Password harus memiliki minimal 8 karakter.");
+            }
+
+            // Tampilkan atau hapus pesan kesalahan
+            if (errorMessages.length > 0) {
+                // Tampilkan semua pesan error sebagai daftar
+                pesanErrorDiv.innerHTML = "<ul>" + errorMessages.map(msg => "<li>• " + msg + "</li>").join('') + "</ul>";
+                // Cegah pengiriman formulir
+                return false; 
+            } else {
+                // Validasi berhasil
+                pesanErrorDiv.textContent = "";
+                alert("Validasi Berhasil! Data siap dikirim.");
+                
+                // Mengembalikan `false` agar halaman tidak me-reload untuk keperluan demo.
+                // Dalam skenario nyata, kembalikan `true` agar formulir terkirim ke server.
+                return false; 
+            }
+        }
+    </script>
+
+</body>
+</html>
